@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Location Voitures Maroc</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* Chat */
+    #chat {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 250px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    #chat-header {
+      background: #007bff;
+      color: white;
+      padding: 10px;
+    }
+
+    #chat-body {
+      padding: 10px;
+      height: 150px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+
+    #chat-input {
+      width: 100%;
+      border: none;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚗 Location de Voitures au Maroc</h1>
+  <p>Casablanca - Marrakech - Agadir</p>
+</header>
+
+<section class="cars">
+  <div class="card">
+    <h3>Dacia Logan</h3>
+    <p>250 DH / jour</p>
+    <button>Réserver</button>
+  </div>
+
+  <div class="card">
+    <h3>Clio 5</h3>
+    <p>300 DH / jour</p>
+    <button>Réserver</button>
+  </div>
+
+  <div class="card">
+    <h3>Range Rover</h3>
+    <p>1200 DH / jour</p>
+    <button>Réserver</button>
+  </div>
+</section>
+
+<!-- Chat Bot -->
+<div id="chat">
+  <div id="chat-header">💬 Chat</div>
+  <div id="chat-body"></div>
+  <input id="chat-input" placeholder="Écrire..." />
+</div>
+
+<script>
+  const input = document.getElementById("chat-input");
+  const body = document.getElementById("chat-body");
+
+  input.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      let msg = input.value;
+      body.innerHTML += "<div>👤 " + msg + "</div>";
+
+      let reply = "مرحبا 👋 كيف نعاونك؟";
+
+      if (msg.includes("prix")) reply = "الأثمنة كتبدا من 250 درهم";
+      if (msg.includes("bonjour")) reply = "Bonjour 👋 bienvenue";
+
+      body.innerHTML += "<div>🤖 " + reply + "</div>";
+      input.value = "";
+      body.scrollTop = body.scrollHeight;
+    }
+  });
+</script>
+
+</body>
+</html>
